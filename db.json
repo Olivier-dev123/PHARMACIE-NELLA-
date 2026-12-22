@@ -1,0 +1,1 @@
+{"users":[{"user":"admin","pass":"nella8"}],"medicaments":[{"nom":"Quinine","prix":"1500","qty":800,"exp":"2027-12-03"},{"nom":"Albendazole ","prix":"1000","qty":500,"exp":"2027-12-25"}],"ventes":[{"nom":"Quinine","qty":200,"total":300000,"date":"12/22/2026, 3:10:21 PM"},{"nom":"Albendazole ","qty":1500,"total":1500000,"date":"12/22/2026, 3:10:37 PM"}],"clients":[]}
