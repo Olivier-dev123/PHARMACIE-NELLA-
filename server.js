@@ -12,7 +12,7 @@ const LOGO_BIG = `<div style="width:110px;height:110px;background:#0a7a42;border
 function isSoon(exp){ if(!exp) return false; let d=new Date(exp)-new Date(); return d<30*24*60*60*1000; }
 
 function page(logged){
-if(!logged) return `<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#f0f7f2;display:flex;justify-content:center;align-items:center;height:100vh;font-family:Arial}.card{background:white;padding:30px;border-radius:16px;width:340px;text-align:center}input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;background:#0a7a42;color:white;border:none;border-radius:10px;font-weight:bold}</style></head><body><div class="card">${LOGO_BIG}<h1 style="color:#0a7a42;font-size:22px">Pharmacie Amagara Meza</h1><form method="POST" action="/login"><input name="user" placeholder="Nom d'utilisateur"><input name="pass" type="password" placeholder="Mot de passe"><button>SE CONNECTER</button></form></div></body></html>`;
+if(!logged && req.url!=='/login' && !req.url.startsWith('/login')) return `<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#f0f7f2;display:flex;justify-content:center;align-items:center;height:100vh;font-family:Arial}.card{background:white;padding:30px;border-radius:16px;width:340px;text-align:center}input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;background:#0a7a42;color:white;border:none;border-radius:10px;font-weight:bold}</style></head><body><div class="card">${LOGO_BIG}<h1 style="color:#0a7a42;font-size:22px">Pharmacie Amagara Meza</h1><form method="POST" action="/login"><input name="user" placeholder="Nom d'utilisateur"><input name="pass" type="password" placeholder="Mot de passe"><button>SE CONNECTER</button></form></div></body></html>`;
 let totalStock = db.medicaments.reduce((s,m)=>s+Number(m.qty||0),0);
 let totalVentes = db.ventes.reduce((s,v)=>s+Number(v.total||0),0);
 let today = new Date().toLocaleDateString();
@@ -41,7 +41,7 @@ let url=new URL(req.url,'http://localhost');
 if(req.url==='/login' && req.method==='POST'){
  let p=new URLSearchParams(body);
  if(p.get('user')==='admin' && p.get('pass')==='nella8'){res.writeHead(302,{'Set-Cookie':'nella=ok; Path=/','Location':'/'}); return res.end();}
- res.writeHead(302,{'Location':'/'}); return res.end();
+ res.writeHead(302,{'Location':'/login?error=1'}); return res.end();
 }
 if(url.pathname==='/add' && req.method==='POST'){ let p=new URLSearchParams(body); db.medicaments.push({nom:p.get('nom'),prix:p.get('prix'),qty:p.get('qty'),exp:p.get('exp')}); save(db); res.writeHead(302,{'Location':'/'}); return res.end(); }
 if(url.pathname==='/addclient' && req.method==='POST'){ let p=new URLSearchParams(body); db.clients.push({nom:p.get('nom'),tel:p.get('tel')}); save(db); res.writeHead(302,{'Location':'/'}); return res.end(); }
